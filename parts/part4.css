@@ -1,10 +1,17 @@
-/* ส่วนที่ 4 — เจ้าของ: ________
-   ตั้งชื่อ class ขึ้นต้นด้วย p4- และเขียนกฎขึ้นต้นด้วย #part4
-   สีหลักให้ใช้ตัวแปรจาก style.css เช่น var(--main) var(--accent) */
-#part4 .p4-title { margin: 0 0 8px; color: var(--main); }
-#part4 .p4-text { color: var(--muted); }
-#part4 .p4-btn {
-  border: none; border-radius: 12px; padding: 10px 20px; cursor: pointer;
-  background: var(--accent); color: var(--text); font-weight: 600;
+/* ส่วนที่ 4 — ค้นหา/ยกเลิก */
+#part4 .p4-title { margin: 0 0 12px; color: var(--main); }
+#part4 .p4-search {
+  width: 100%; max-width: 560px; border: 2px solid #D5DAE6; border-radius: 10px; padding: 10px 12px; font-size: 16px;
 }
-#part4 .p4-out { font-weight: 600; }
+#part4 .p4-check { display: block; margin: 10px 0 14px; color: var(--muted); font-size: 14px; }
+#part4 .p4-item {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  border-left: 6px solid var(--room); background: #F8F9FA; border-radius: 10px; padding: 10px 14px; margin-bottom: 8px;
+}
+#part4 .p4-info { display: flex; flex-direction: column; gap: 2px; font-size: 14px; }
+#part4 .p4-cancel {
+  border: 2px solid #FA5252; color: #C92A2A; background: #fff; border-radius: 10px;
+  padding: 8px 12px; font-weight: 700; cursor: pointer; white-space: nowrap;
+}
+#part4 .p4-sure { background: #FA5252; color: #fff; }
+#part4 .p4-empty { color: var(--muted); }
