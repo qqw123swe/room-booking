@@ -1,10 +1,23 @@
-/* ส่วนที่ 3 — เจ้าของ: ________
-   ตั้งชื่อ class ขึ้นต้นด้วย p3- และเขียนกฎขึ้นต้นด้วย #part3
-   สีหลักให้ใช้ตัวแปรจาก style.css เช่น var(--main) var(--accent) */
-#part3 .p3-title { margin: 0 0 8px; color: var(--main); }
-#part3 .p3-text { color: var(--muted); }
-#part3 .p3-btn {
-  border: none; border-radius: 12px; padding: 10px 20px; cursor: pointer;
-  background: var(--accent); color: var(--text); font-weight: 600;
+/* ส่วนที่ 3 — ตารางการจอง (แถบเวลา) */
+#part3 .p3-title { margin: 0 0 12px; color: var(--main); }
+#part3 .p3-bar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+#part3 .p3-nav,
+#part3 .p3-today {
+  border: 2px solid #D5DAE6; background: #fff; border-radius: 10px; padding: 8px 14px;
+  font-size: 16px; font-weight: 700; cursor: pointer;
 }
-#part3 .p3-out { font-weight: 600; }
+#part3 .p3-date { border: 2px solid #D5DAE6; border-radius: 10px; padding: 8px 10px; font-size: 16px; }
+#part3 .p3-day { margin: 10px 0 14px; font-weight: 700; font-size: 18px; }
+#part3 .p3-row { margin-bottom: 18px; }
+#part3 .p3-name { font-weight: 700; margin-bottom: 6px; color: var(--room); }
+#part3 .p3-track {
+  position: relative; height: 44px; background: #F1F3F5; border-radius: 10px; margin-top: 18px;
+}
+#part3 .p3-tick {
+  position: absolute; top: -18px; transform: translateX(-50%); font-size: 11px; color: var(--muted);
+}
+#part3 .p3-block {
+  position: absolute; top: 4px; bottom: 4px; background: var(--room); color: #fff; border-radius: 8px;
+  font-size: 12px; padding: 4px 6px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+}
+#part3 .p3-list { margin-top: 6px; font-size: 14px; color: var(--muted); }
