@@ -1,10 +1,21 @@
-/* ส่วนที่ 5 — เจ้าของ: ________
-   ตั้งชื่อ class ขึ้นต้นด้วย p5- และเขียนกฎขึ้นต้นด้วย #part5
-   สีหลักให้ใช้ตัวแปรจาก style.css เช่น var(--main) var(--accent) */
-#part5 .p5-title { margin: 0 0 8px; color: var(--main); }
-#part5 .p5-text { color: var(--muted); }
+/* ส่วนที่ 5 — สรุป */
+#part5 .p5-title { margin: 0 0 12px; color: var(--main); }
+#part5 .p5-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 18px; }
+#part5 .p5-stat { background: #EDF2FF; border-radius: 12px; padding: 12px; display: flex; flex-direction: column; }
+#part5 .p5-stat b { font-size: 28px; color: var(--main); }
+#part5 .p5-stat span { font-size: 13px; color: var(--muted); }
+#part5 .p5-row { display: grid; grid-template-columns: 150px 1fr 110px; gap: 10px; align-items: center; margin-bottom: 10px; }
+#part5 .p5-name { font-weight: 600; font-size: 14px; }
+#part5 .p5-track { background: #F1F3F5; border-radius: 8px; height: 22px; overflow: hidden; }
+#part5 .p5-fill { height: 100%; border-radius: 8px; }
+#part5 .p5-num { font-size: 13px; color: var(--muted); }
+#part5 .p5-tools { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
 #part5 .p5-btn {
-  border: none; border-radius: 12px; padding: 10px 20px; cursor: pointer;
-  background: var(--accent); color: var(--text); font-weight: 600;
+  border: 2px solid #D5DAE6; background: #fff; border-radius: 10px; padding: 10px 14px; font-weight: 700; cursor: pointer;
 }
-#part5 .p5-out { font-weight: 600; }
+#part5 .p5-clear { border-color: #FA5252; color: #C92A2A; }
+#part5 .p5-note { margin-top: 12px; font-size: 13px; color: var(--muted); }
+@media (max-width: 520px) {
+  #part5 .p5-row { grid-template-columns: 1fr; gap: 4px; }
+  #part5 .p5-stats { grid-template-columns: 1fr 1fr 1fr; }
+}
