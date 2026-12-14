@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- เจ้าของไฟล์นี้: หัวหน้าทีม (แก้ชื่อแอป คำอธิบาย และชื่อปุ่มแท็บ) -->
+<title>ชื่อแอปของทีม</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="parts/part1.css">
+<link rel="stylesheet" href="parts/part2.css">
+<link rel="stylesheet" href="parts/part3.css">
+<link rel="stylesheet" href="parts/part4.css">
+<link rel="stylesheet" href="parts/part5.css">
+</head>
+<body>
+<header class="app-header">
+  <h1>ชื่อแอปของทีม</h1>
+  <p>คำอธิบายสั้น ๆ ว่าแอปนี้ช่วยใคร ทำอะไรได้</p>
+</header>
+
+<nav class="tabs" aria-label="ส่วนต่าง ๆ ของแอป">
+  <button class="tab active" data-part="part1">ส่วนที่ 1</button>
+  <button class="tab" data-part="part2">ส่วนที่ 2</button>
+  <button class="tab" data-part="part3">ส่วนที่ 3</button>
+  <button class="tab" data-part="part4">ส่วนที่ 4</button>
+  <button class="tab" data-part="part5">ส่วนที่ 5</button>
+</nav>
+
+<main>
+  <!-- แต่ละส่วนเป็นพื้นที่ของสมาชิก 1 คน ห้ามเปลี่ยน id -->
+  <section class="part active" id="part1"></section>
+  <section class="part" id="part2"></section>
+  <section class="part" id="part3"></section>
+  <section class="part" id="part4"></section>
+  <section class="part" id="part5"></section>
+</main>
+
+<footer class="app-footer">ทีม ________ · วิทยาการคำนวณ ม.6 · โรงเรียนหนองนาคำวิทยาคม</footer>
+
+<script src="js/app.js"></script>
+<script src="parts/part1.js"></script>
+<script src="parts/part2.js"></script>
+<script src="parts/part3.js"></script>
+<script src="parts/part4.js"></script>
+<script src="parts/part5.js"></script>
+</body>
+</html>

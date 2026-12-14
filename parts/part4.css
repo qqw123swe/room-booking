@@ -1,0 +1,10 @@
+/* ส่วนที่ 4 — เจ้าของ: ________
+   ตั้งชื่อ class ขึ้นต้นด้วย p4- และเขียนกฎขึ้นต้นด้วย #part4
+   สีหลักให้ใช้ตัวแปรจาก style.css เช่น var(--main) var(--accent) */
+#part4 .p4-title { margin: 0 0 8px; color: var(--main); }
+#part4 .p4-text { color: var(--muted); }
+#part4 .p4-btn {
+  border: none; border-radius: 12px; padding: 10px 20px; cursor: pointer;
+  background: var(--accent); color: var(--text); font-weight: 600;
+}
+#part4 .p4-out { font-weight: 600; }

@@ -1,0 +1,10 @@
+/* ส่วนที่ 2 — เจ้าของ: ________
+   ตั้งชื่อ class ขึ้นต้นด้วย p2- และเขียนกฎขึ้นต้นด้วย #part2
+   สีหลักให้ใช้ตัวแปรจาก style.css เช่น var(--main) var(--accent) */
+#part2 .p2-title { margin: 0 0 8px; color: var(--main); }
+#part2 .p2-text { color: var(--muted); }
+#part2 .p2-btn {
+  border: none; border-radius: 12px; padding: 10px 20px; cursor: pointer;
+  background: var(--accent); color: var(--text); font-weight: 600;
+}
+#part2 .p2-out { font-weight: 600; }

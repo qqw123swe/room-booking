@@ -1,0 +1,10 @@
+/* ส่วนที่ 5 — เจ้าของ: ________
+   ตั้งชื่อ class ขึ้นต้นด้วย p5- และเขียนกฎขึ้นต้นด้วย #part5
+   สีหลักให้ใช้ตัวแปรจาก style.css เช่น var(--main) var(--accent) */
+#part5 .p5-title { margin: 0 0 8px; color: var(--main); }
+#part5 .p5-text { color: var(--muted); }
+#part5 .p5-btn {
+  border: none; border-radius: 12px; padding: 10px 20px; cursor: pointer;
+  background: var(--accent); color: var(--text); font-weight: 600;
+}
+#part5 .p5-out { font-weight: 600; }
