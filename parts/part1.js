@@ -1,28 +1,48 @@
-// ส่วนที่ 1 — เจ้าของ: ________  ฟีเจอร์: ________
-// กติกาของทีม:
-//   1) แก้เฉพาะไฟล์ parts/part1.js และ parts/part1.css เท่านั้น
-//   2) ทำงานเฉพาะใน <section id="part1"> (ตัวแปร root ด้านล่าง)
-//   3) ตั้งชื่อ class ขึ้นต้นด้วย p1- เช่น p1-btn, p1-title
-//   4) ใช้ JavaScript ธรรมดา ไม่ใช้ React หรือไลบรารีจากอินเทอร์เน็ต
-//   5) เขียนโค้ดทั้งหมดไว้ในฟังก์ชันนี้ ชื่อตัวแปรจะได้ไม่ชนกับเพื่อน
+// ส่วนที่ 1 — ห้องทั้งหมด
+// แสดงการ์ดห้อง 4 ห้อง บอกว่าตอนนี้ว่างไหม การจองถัดไป และปุ่ม "จองห้องนี้"
 (function () {
   const root = document.getElementById("part1");
   if (!root) return;
 
-  // ===== วางโค้ดฟีเจอร์ของคุณแทนที่ตัวอย่างข้างล่างนี้ =====
-  root.innerHTML = `
-    <h2 class="p1-title">ส่วนที่ 1</h2>
-    <p class="p1-text">ยังไม่ได้ใส่ฟีเจอร์ — กดปุ่มเพื่อทดสอบว่าไฟล์นี้ทำงาน</p>
-    <button class="p1-btn">ทดสอบ</button>
-    <p class="p1-out"></p>
-  `;
+  function nowMin() { const d = new Date(); return d.getHours() * 60 + d.getMinutes(); }
 
-  const btn = root.querySelector(".p1-btn");
-  const out = root.querySelector(".p1-out");
-  let count = 0;
-  btn.addEventListener("click", function () {
-    count++;
-    out.textContent = "ส่วนที่ 1 ทำงานแล้ว " + count + " ครั้ง";
-  });
-  // ===== จบส่วนตัวอย่าง =====
+  function render() {
+    const today = App.today();
+    const now = nowMin();
+    let html = '<h2 class="p1-title">ห้องทั้งหมด</h2>' +
+      '<p class="p1-text">สถานะของวันนี้ ' + App.formatDate(today) + ' · กดปุ่มเพื่อจองห้องที่ต้องการ</p>' +
+      '<div class="p1-grid">';
+
+    App.ROOMS.forEach(function (room) {
+      const list = App.getBookings().filter(function (b) { return b.room === room.id && b.date === today; });
+      const using = list.find(function (b) { return App.toMin(b.start) <= now && now < App.toMin(b.end); });
+      const next = list.find(function (b) { return App.toMin(b.start) > now; });
+
+      const status = using
+        ? '<span class="p1-chip p1-busy">มีคนใช้ ถึง ' + using.end + '</span>'
+        : '<span class="p1-chip p1-free">ว่างตอนนี้</span>';
+      const nextText = next
+        ? 'จองถัดไป ' + next.start + '–' + next.end + ' · ' + App.esc(next.name)
+        : 'วันนี้ไม่มีการจองต่อจากนี้';
+
+      html += '<div class="p1-card" style="--room:' + room.color + '">' +
+        '<div class="p1-top"><span class="p1-badge">' + App.esc(room.short) + '</span>' + status + '</div>' +
+        '<h3 class="p1-name">' + App.esc(room.name) + '</h3>' +
+        '<p class="p1-use">' + App.esc(room.use) + '</p>' +
+        '<p class="p1-next">' + nextText + '</p>' +
+        '<p class="p1-count">วันนี้จองแล้ว ' + list.length + ' ครั้ง</p>' +
+        '<button class="p1-btn" data-room="' + room.id + '">จองห้องนี้</button>' +
+        '</div>';
+    });
+    html += '</div>';
+    root.innerHTML = html;
+
+    root.querySelectorAll(".p1-btn").forEach(function (btn) {
+      btn.addEventListener("click", function () { App.openTab("part2", { room: btn.dataset.room }); });
+    });
+  }
+
+  render();
+  App.onChange(render);
+  setInterval(render, 60000); // อัปเดตสถานะทุก 1 นาที
 })();

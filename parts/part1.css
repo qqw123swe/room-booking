@@ -1,10 +1,24 @@
-/* ส่วนที่ 1 — เจ้าของ: ________
-   ตั้งชื่อ class ขึ้นต้นด้วย p1- และเขียนกฎขึ้นต้นด้วย #part1
-   สีหลักให้ใช้ตัวแปรจาก style.css เช่น var(--main) var(--accent) */
-#part1 .p1-title { margin: 0 0 8px; color: var(--main); }
-#part1 .p1-text { color: var(--muted); }
-#part1 .p1-btn {
-  border: none; border-radius: 12px; padding: 10px 20px; cursor: pointer;
-  background: var(--accent); color: var(--text); font-weight: 600;
+/* ส่วนที่ 1 — ห้องทั้งหมด (การ์ดห้อง) */
+#part1 .p1-title { margin: 0 0 4px; color: var(--main); }
+#part1 .p1-text { margin: 0 0 16px; color: var(--muted); }
+#part1 .p1-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px; }
+#part1 .p1-card {
+  border: 2px solid #E3E6EF; border-top: 6px solid var(--room); border-radius: 14px;
+  padding: 14px; display: flex; flex-direction: column; gap: 6px; background: var(--card);
 }
-#part1 .p1-out { font-weight: 600; }
+#part1 .p1-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+#part1 .p1-badge {
+  background: var(--room); color: #fff; font-weight: 700; font-size: 13px;
+  border-radius: 8px; padding: 3px 8px;
+}
+#part1 .p1-chip { font-size: 13px; font-weight: 600; border-radius: 999px; padding: 3px 10px; }
+#part1 .p1-free { background: #D3F9D8; color: #2B8A3E; }
+#part1 .p1-busy { background: #FFE3E3; color: #C92A2A; }
+#part1 .p1-name { margin: 4px 0 0; font-size: 18px; }
+#part1 .p1-use { margin: 0; color: var(--muted); font-size: 14px; }
+#part1 .p1-next { margin: 0; font-size: 14px; }
+#part1 .p1-count { margin: 0; font-size: 13px; color: var(--muted); }
+#part1 .p1-btn {
+  margin-top: auto; border: none; border-radius: 10px; padding: 10px; cursor: pointer;
+  background: var(--room); color: #fff; font-weight: 700; font-size: 15px;
+}
