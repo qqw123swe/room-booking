@@ -1,10 +1,23 @@
-/* ส่วนที่ 2 — เจ้าของ: ________
-   ตั้งชื่อ class ขึ้นต้นด้วย p2- และเขียนกฎขึ้นต้นด้วย #part2
-   สีหลักให้ใช้ตัวแปรจาก style.css เช่น var(--main) var(--accent) */
-#part2 .p2-title { margin: 0 0 8px; color: var(--main); }
-#part2 .p2-text { color: var(--muted); }
-#part2 .p2-btn {
-  border: none; border-radius: 12px; padding: 10px 20px; cursor: pointer;
-  background: var(--accent); color: var(--text); font-weight: 600;
+/* ส่วนที่ 2 — จองห้อง (ฟอร์ม) */
+#part2 .p2-title { margin: 0 0 4px; color: var(--main); }
+#part2 .p2-text { margin: 0 0 16px; color: var(--muted); }
+#part2 .p2-form { display: flex; flex-wrap: wrap; gap: 12px; max-width: 560px; }
+#part2 .p2-field { display: flex; flex-direction: column; gap: 4px; width: 100%; font-weight: 600; font-size: 14px; }
+#part2 .p2-half { width: calc(50% - 6px); }
+#part2 .p2-field input,
+#part2 .p2-field select {
+  border: 2px solid #D5DAE6; border-radius: 10px; padding: 10px 12px; font-size: 16px; background: #fff;
 }
-#part2 .p2-out { font-weight: 600; }
+#part2 .p2-field input:focus,
+#part2 .p2-field select:focus { outline: none; border-color: var(--main); }
+#part2 .p2-btn {
+  width: 100%; border: none; border-radius: 12px; padding: 14px; cursor: pointer;
+  background: var(--main); color: #fff; font-weight: 700; font-size: 17px;
+}
+#part2 .p2-msg { margin: 14px 0 0; font-weight: 600; min-height: 1.4em; max-width: 560px; }
+#part2 .p2-good { color: #2B8A3E; }
+#part2 .p2-bad { color: #C92A2A; }
+#part2 .p2-busy { margin-top: 12px; max-width: 560px; }
+#part2 .p2-sub { margin: 0 0 6px; font-weight: 600; }
+#part2 .p2-ok { margin: 0; color: #2B8A3E; }
+#part2 .p2-item { background: #FFF4E6; border-radius: 8px; padding: 8px 12px; margin-bottom: 6px; font-size: 14px; }
